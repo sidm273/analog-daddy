@@ -53,3 +53,9 @@ site/
 # .idea/
 # .vscode/
 *drafts*.py
+
+# data artifacts
+*.npy
+*.nc
+*.h5
+*.hdf5
