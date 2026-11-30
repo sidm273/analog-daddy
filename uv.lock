@@ -40,7 +40,7 @@ wheels = [
 
 [[package]]
 name = "analog-daddy"
-version = "3.0.1a2"
+version = "3.0.1a3"
 source = { editable = "." }
 default-groups = ["all"]
 dependencies = [
