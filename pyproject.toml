@@ -48,6 +48,7 @@ analog_daddy = "analog_daddy.__main__:app"
 
 [project.optional-dependencies]
 notebooks = [
+  "marimo>=0.26.1",
   "marimo[lsp,mcp,recommended]",
   "wigglystuff",
 ]
@@ -92,6 +93,11 @@ include_arg_types = true
 include_arg_defaults = true
 fix_rst_backticks = true
 exclude = "\\.git|\\.venv|__pycache__|.*drafts.*\\.py"
+
+[tool.marimo.server]
+headless = true
+token = false
+skip_update_check = true
 
 [tool.pydoclint]
 # issue #313 currently needs # noqa: DOC105

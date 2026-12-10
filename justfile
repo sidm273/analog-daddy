@@ -17,6 +17,10 @@ marimo notebook="src/analog_daddy/drafts.py":
         --headless --no-token --skip-update-check \
         --no-sandbox {{ notebook }}
 
+# Launch marimo notebook in a sandbox
+marimo_sbx notebook="src/analog_daddy/drafts.py":
+    uv run marimo --log-level info edit \
+        --sandbox {{ notebook }}
 qa:
     # Run pre-commit hooks using prek.
     uv run prek run
