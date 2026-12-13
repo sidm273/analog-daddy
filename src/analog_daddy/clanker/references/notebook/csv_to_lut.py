@@ -33,7 +33,7 @@ def _():
 
     with urlopen(_dataset_url, timeout=30) as response:
         contents = response.read()
-    return DataTree, Dataset, Path, UnfuckCSV, contents, pl, scan_nested_params
+    return DataTree, Dataset, UnfuckCSV, contents, pl, scan_nested_params
 
 
 @app.cell
@@ -111,20 +111,15 @@ def _():
 
 
 @app.cell
-def _():
-    save = mo.ui.run_button(kind="success",label="Click to Save")
-    save
-    return (save,)
+def _(tree: "DataTree"):
 
-
-@app.cell
-def _(Path, save, tree: "DataTree"):
-    mo.stop(not save.value)
-    nc_path = Path(".") / "lookup.nc"
-    tree.to_netcdf(nc_path, engine="netcdf4")
-    mo.callout(f"File Saved at {nc_path}",
-              kind="success"
-              )
+    _down_btn = mo.download(
+        data=lambda: bytes(tree.to_netcdf(engine="netcdf4")),
+        filename="lookup.nc",
+        mimetype="application/x-netcdf",
+        label="Download NetCDF",
+    )
+    _down_btn
 
 
 if __name__ == "__main__":
