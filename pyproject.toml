@@ -27,7 +27,7 @@ dependencies = [
   "great-tables",
   "netcdf4",  # xarray backend.
   "plotly",
-  "polars",
+  "polars>=2",  # too much hassle to support older API.
   "pydantic>=2",
   "pydantic-settings",
   "quantiphy",

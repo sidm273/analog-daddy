@@ -123,7 +123,7 @@ requires-dist = [
     { name = "marimo", extras = ["lsp", "mcp", "recommended"], marker = "extra == 'notebooks'" },
     { name = "netcdf4" },
     { name = "plotly" },
-    { name = "polars" },
+    { name = "polars", specifier = ">=2" },
     { name = "pydantic", specifier = ">=2" },
     { name = "pydantic-settings" },
     { name = "quantiphy" },
