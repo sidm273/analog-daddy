@@ -1,13 +1,29 @@
+# /// script
+# dependencies = [
+#     "analog-daddy==3.0.1a3",
+#     "marimo>=0.26.1",
+#     "polars==2.2.0",
+#     "pyarrow==26.0.1",
+#     "wigglystuff==0.6.3",
+#     "xarray==2026.12.0",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="CSV to LUT Import")
 
-with app.setup(hide_code=True):
+with app.setup:
+    import marimo as mo
+
+
+@app.cell
+def _():
     from urllib.request import urlopen
 
-    import marimo as mo
     import polars as pl
+    from pathlib import Path
     from xarray import Dataset, DataTree
 
     from analog_daddy.csv_io import UnfuckCSV
@@ -17,17 +33,18 @@ with app.setup(hide_code=True):
 
     with urlopen(_dataset_url, timeout=30) as response:
         contents = response.read()
+    return DataTree, Dataset, Path, UnfuckCSV, contents, pl, scan_nested_params
 
 
 @app.cell
-def _():
+def _(contents, pl, scan_nested_params):
     raw_df = pl.read_csv(contents)
     indep_vars = scan_nested_params(raw_df, scan_col="Point")
     return indep_vars, raw_df
 
 
 @app.cell(hide_code=True)
-def _(indep_vars, raw_df):
+def _(indep_vars: list[str], raw_df):
     mo.md(f"""
     The CSV can be directly read into a dataframe. But it is untidy, and not ready for xarray.
 
@@ -35,11 +52,10 @@ def _(indep_vars, raw_df):
 
     {mo.as_html(raw_df)}
     """)
-    return
 
 
-@app.cell
-def _():
+@app.cell(expand_output=True)
+def _(UnfuckCSV, contents):
     from analog_daddy.mootils import mo_table
 
     dataset = (
@@ -54,26 +70,61 @@ def _():
     return (df,)
 
 
-@app.cell(hide_code=True)
-def _(df, indep_vars):
+@app.cell(expand_output=True)
+def _(df):
+    mo.output.append(mo.md("Now we process the data per group"))
+    for group, data in df.group_by("group_name"):
+        mo.output.append(mo.md(f"""
+        - **Group**: {group[0]}
+        - **Data Shape**: {data.shape}
+        """))
+
+
+@app.cell(expand_output=True)
+def _(DataTree, df, indep_vars: list[str]):
     tree: DataTree = DataTree.from_dict(
         {
-            g: part.drop("group_name")
+            group_element: group_data.drop("group_name")
             .to_pandas()
             .set_index(indep_vars)
             .to_xarray()
-            for (g,), part in df.group_by("group_name", maintain_order=True)
+            for (group_element,), group_data in df.group_by("group_name", maintain_order=True)
         }
     )
     tree
     return (tree,)
 
 
-@app.cell(hide_code=True)
-def _(tree: DataTree):
+@app.cell
+def _(Dataset, tree: "DataTree"):
     nmos_svt: Dataset = tree.nmos_svt.dataset
     nmos_svt
-    return
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    ## Saving the LUT
+
+    Here we prefer using the `netcdf4` format to save the data since that is the closest representation of xarray's memory view.
+    """)
+
+
+@app.cell
+def _():
+    save = mo.ui.run_button(kind="success",label="Click to Save")
+    save
+    return (save,)
+
+
+@app.cell
+def _(Path, save, tree: "DataTree"):
+    mo.stop(not save.value)
+    nc_path = Path(".") / "lookup.nc"
+    tree.to_netcdf(nc_path, engine="netcdf4")
+    mo.callout(f"File Saved at {nc_path}",
+              kind="success"
+              )
 
 
 if __name__ == "__main__":

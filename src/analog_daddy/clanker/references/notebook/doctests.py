@@ -1,6 +1,14 @@
+# /// script
+# dependencies = [
+#     "analog-daddy==3.0.1a3",
+#     "marimo>=0.26.1",
+#     "wigglystuff==0.6.3",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="Doctests in marimo")
 
 with app.setup(hide_code=True):
@@ -13,7 +21,6 @@ def _():
     mo.md(r"""
     # Doctests
     """)
-    return
 
 
 @app.function
@@ -68,7 +75,6 @@ def _():
     ///
     """)
     mo.output.append(_acc)
-    return
 
 
 if __name__ == "__main__":

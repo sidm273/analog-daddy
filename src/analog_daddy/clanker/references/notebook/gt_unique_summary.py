@@ -1,6 +1,15 @@
+# /// script
+# dependencies = [
+#     "analog-daddy==3.0.1a3",
+#     "great-tables==1.3.0",
+#     "marimo>=0.26.1",
+#     "polars==2.2.0",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full")
 
 
@@ -36,7 +45,6 @@ def _(GT, cs, df, list_cast, list_render_unique, pl):
         .with_columns(list_cast())
         .with_columns(list_render_unique())
     )
-    return
 
 
 if __name__ == "__main__":

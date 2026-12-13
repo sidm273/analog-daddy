@@ -1,6 +1,16 @@
+# /// script
+# dependencies = [
+#     "analog-daddy==3.0.1a3",
+#     "great-tables==1.3.0",
+#     "marimo>=0.26.1",
+#     "polars==2.2.0",
+#     "wigglystuff==0.6.3",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(
     width="full",
     app_title="Great tables with specification based coloring.",
@@ -21,7 +31,7 @@ with app.setup:
 
 
 @app.cell(hide_code=True, expand_output=True)
-def _(group_var, idx_var, special_case):
+def _(group_var: str, idx_var: str, special_case: bool):
     mo.md(rf"""
     # Introduction
 
@@ -52,26 +62,23 @@ def _(group_var, idx_var, special_case):
     5. Applying the correct specification (which is a polars expression). It means that the expression is evaluated for the point (row) where the minimum, maximum and the `special_case` occurs.
     6. Then reshaping the data for display and using Great tables to format it.
     """)
-    return
 
 
-@app.cell(hide_code=True, expand_output=True)
+@app.cell(expand_output=True)
 def _():
     mo.inspect(all_minmax_by,help=True,)
     #ApiDoc(all_minmax_by)
     #ApiDoc(item_where)
     #ApiDoc(minmax)
     # bug with broken tables in ApiDoc, hover works fine.
-    return
 
 
 @app.cell
 def _(tbl_og_df):
     tbl_og_df
-    return
 
 
-@app.cell(hide_code=True)
+@app.cell
 def _():
     idx_var = "time"
     group_var = "date"
@@ -115,7 +122,7 @@ def _():
 
 
 @app.cell
-def _(df, gt_annotate):
+def _(df: pl.DataFrame, gt_annotate):
     spec_a = pl.col("temp") > 18
     spec_b = ((pl.col("temp") - pl.col("dew_point")) < 5).alias("dew_point")
     df_with_spec = df.with_columns(
@@ -154,7 +161,6 @@ def _():
     - Confusing part was that some polars expression don't uniformly accept expressions that expand to multiple outputs.
     - Additionally, there is no way to iterate over a polars expression (which is not a good idea usually ig), hence some helper functions resort to just accepting `list[str]`.
     """)
-    return
 
 
 @app.function
@@ -191,8 +197,8 @@ def gt_color(
     return gtbl
 
 
-@app.cell(hide_code=True)
-def _(idx_var, special_case, yvars):
+@app.cell
+def _(idx_var: str, special_case: bool, yvars: list[str]):
     agg_expr = [
         *minmax(pl.col(yvars)),
         *all_minmax_by(pl.col(idx_var), by=yvars),
@@ -208,11 +214,17 @@ def _():
     mo.md(r"""
     ## Aggregation and reshaping
     """)
-    return
 
 
 @app.cell
-def _(agg_expr, df_with_spec, group_var, idx_var, spec_a, spec_b):
+def _(
+    agg_expr: list,
+    df_with_spec: pl.DataFrame,
+    group_var: str,
+    idx_var: str,
+    spec_a: bool,
+    spec_b,
+):
     df_aggregated = (
         df_with_spec.group_by(group_var)
         .agg(agg_expr)
@@ -241,7 +253,13 @@ def _(agg_expr, df_with_spec, group_var, idx_var, spec_a, spec_b):
 
 
 @app.cell
-def _(df_aggregated, group_var, idx_var, spec_a, spec_b):
+def _(
+    df_aggregated: pl.DataFrame,
+    group_var: str,
+    idx_var: str,
+    spec_a: bool,
+    spec_b,
+):
     (
         GT(
             df_aggregated.pipe(metrics_to_rows)
@@ -266,11 +284,10 @@ def _(df_aggregated, group_var, idx_var, spec_a, spec_b):
         .tab_footnote(footnote=f"spec_a = {spec_a}")
         .tab_footnote(footnote=f"spec_b = {spec_b}")
     )
-    return
 
 
 @app.cell
-def _(df_aggregated, group_var):
+def _(df_aggregated: pl.DataFrame, group_var: str):
     df_aggregated_colored = (
         df_aggregated.pipe(metrics_to_rows)
         .rename({"metric": "y_variable"})
@@ -302,7 +319,6 @@ def _(df_aggregated, group_var):
         )
         .tab_spanner(label="Group Var", columns=pl.col(group_var))
     )
-    return
 
 
 if __name__ == "__main__":

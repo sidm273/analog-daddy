@@ -1,6 +1,13 @@
+# /// script
+# dependencies = [
+#     "marimo>=0.26.1",
+#     "quantiphy==2.23",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="Upload file")
 
 
@@ -12,7 +19,7 @@ def _():
     return as_real, mo
 
 
-@app.cell(hide_code=True)
+@app.cell
 def _(as_real, mo):
     uploads = mo.ui.file(
         filetypes=[".csv", ".tsv"],
@@ -35,7 +42,6 @@ def _(mo, uploads):
         )
     }
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -43,7 +49,6 @@ def _(mo, uploads):
     mo.md(rf"""
     {uploads}
     """)
-    return
 
 
 if __name__ == "__main__":
