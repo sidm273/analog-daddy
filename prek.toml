@@ -41,6 +41,14 @@ hooks = [
     language = "system",
     types = ["python"],
   },
+  {
+    id = "marimo-check",
+    name = "marimo check",
+    entry = "uv run marimo check --fix",
+    language = "system",
+    types = ["python"],
+    files = '(^|/)notebook/.*\.py$',
+  }
 ]
 
 [[repos]]
