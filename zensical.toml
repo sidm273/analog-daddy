@@ -52,5 +52,10 @@ exclude = ["re:src/analog_daddy/\\.*drafts\\.*"]
 docstring_style = "numpy"
 
 [project.plugins.llmstxt]
+enabled = true
+full_output = "llms-full.txt"
+
+[project.plugins.llmstxt.sections]
+"Documentation" = ["**/*.md"]
 
 [project.plugins.autorefs]
