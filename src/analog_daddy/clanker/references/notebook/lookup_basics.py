@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.14"
 # dependencies = [
-#     "analog-daddy==3.0.1a3",
+#     "analog-daddy==3.0.1a4",
 #     "marimo>=0.26.1",
 #     "numpy==2.5.5",
 #     "polars==2.2.0",
