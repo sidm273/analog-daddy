@@ -4,6 +4,8 @@
 #     "marimo>=0.26.1",
 #     "quantiphy==2.23",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo

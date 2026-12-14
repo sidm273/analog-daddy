@@ -7,6 +7,8 @@
 #     "polars==2.2.0",
 #     "wigglystuff==0.6.3",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo

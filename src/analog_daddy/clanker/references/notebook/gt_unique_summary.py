@@ -6,6 +6,8 @@
 #     "marimo>=0.26.1",
 #     "polars==2.2.0",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo

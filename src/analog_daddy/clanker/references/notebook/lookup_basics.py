@@ -10,6 +10,8 @@
 #     "wigglystuff==0.6.3",
 #     "xarray==2026.12.0",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo
@@ -49,7 +51,7 @@ def _(as_real, mo):
 
 
 @app.cell(expand_output=True)
-def npy_to_netcdf4_converter(mo, uploads, xr):
+def netcdf_open(mo, uploads, xr):
     mo.stop(not uploads.value, mo.callout("Upload the Lookup table first.",kind="warn"))
     reopened_grouped_tree = xr.open_datatree(
         uploads.value[0].contents, engine="netcdf4"

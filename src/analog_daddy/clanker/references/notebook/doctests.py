@@ -5,6 +5,8 @@
 #     "marimo>=0.26.1",
 #     "wigglystuff==0.6.3",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo

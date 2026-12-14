@@ -8,6 +8,8 @@
 #     "wigglystuff==0.6.3",
 #     "xarray==2026.12.0",
 # ]
+# [tool.marimo.display]
+# theme = "dark"
 # ///
 
 import marimo
