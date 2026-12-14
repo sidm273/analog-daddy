@@ -1,4 +1,5 @@
 # /// script
+# requires-python = ">=3.14"
 # dependencies = [
 #     "marimo>=0.26.1",
 #     "quantiphy==2.23",

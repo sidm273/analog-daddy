@@ -1,4 +1,5 @@
 # /// script
+# requires-python = ">=3.14"
 # dependencies = [
 #     "analog-daddy==3.0.1a3",
 #     "great-tables==1.3.0",

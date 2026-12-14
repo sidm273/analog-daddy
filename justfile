@@ -36,14 +36,14 @@ test *ARGS:
     @echo "Running with arg: {{ ARGS }}"
     uv run --python={{ python_version }} pytest {{ ARGS }}
 
+# Serve docs locally with live reload
 docs-serve:
-    # Serve docs locally with live reload
     -lsof -ti :8000 | xargs kill
     uv run --group docs zensical serve
 
+# Build docs (strict mode, fails on warnings)
 docs-build:
-    # Build docs (strict mode, fails on warnings)
-    uv run --group docs zensical build --clean
+    uv run scripts/docs_build.py
 
 build:
     # Build the project, useful for checking that packaging is correct
