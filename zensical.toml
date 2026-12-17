@@ -2,11 +2,13 @@
 site_name = "Analog Daddy"
 site_description = "An attempt to make transistor sizing for Analog Design less painful."
 site_author = "Sid"
-site_url = "https://sidm273.github.io/analog-daddy/"
+site_url = "https://sid555.com/analog-daddy"
 repo_url = "https://github.com/sidm273/analog-daddy"
 repo_name = "sidm273/analog-daddy"
 docs_dir = "docs"
-
+extra_javascript = [
+  "javascripts/open_in_new_tab.js",
+]
 nav = [
   { "Home" = "index.md" },
   { "Installation" = "installation.md" },
@@ -25,6 +27,9 @@ features = [
   "navigation.footer",
   "search.highlight",
 ]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
@@ -59,3 +64,6 @@ full_output = "llms-full.txt"
 "Documentation" = ["**/*.md"]
 
 [project.plugins.autorefs]
+
+[project.markdown_extensions.pymdownx.quotes]
+callouts = true
