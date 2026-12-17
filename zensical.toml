@@ -43,9 +43,7 @@ scheme = "default"
 toggle.icon = "material/brightness-7"
 toggle.name = "Switch to dark mode"
 
-[[project.extra.social]]
-icon = "fontawesome/brands/github"
-link = "https://github.com/sidm273/analog-daddy"
+[project.plugins.macros]
 
 [project.plugins.api-autonav]
 modules = ["src/analog_daddy"]
@@ -64,6 +62,21 @@ full_output = "llms-full.txt"
 "Documentation" = ["**/*.md"]
 
 [project.plugins.autorefs]
+
+# currently just a static list.
+[project.extra]
+notebooks = [
+  "csv_to_lut",
+  "doctests",
+  "gt_color_agg",
+  "gt_unique_summary",
+  "upload_csv_df",
+  "lookup_basics",
+]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/sidm273/analog-daddy"
 
 [project.markdown_extensions.pymdownx.quotes]
 callouts = true
