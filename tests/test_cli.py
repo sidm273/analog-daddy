@@ -1,6 +1,6 @@
 ################
-# Created/Changed using: Crush/gpt-6.1-sol
-# HUMAN VERIFICATION: quick glance, lgtm
+# Created/Changed using: Crush/glm-5.3-flash
+# HUMAN VERIFICATION: lgtm
 ################
 """Basic command-line interface tests."""
 
@@ -56,7 +56,7 @@ def test_ai_copy(
         app(arguments)
 
     assert result.value.code == 0
-    target = destination / "analog-daddy"
+    target = destination / ".agents" / "skills" / "analog-daddy"
     source = files("analog_daddy") / "clanker"
     assert (target / "SKILL.md").read_text() == (
         source / "SKILL.md"
@@ -68,8 +68,8 @@ def test_ai_copy(
 
 def test_ai_copy_preserves_existing_destination(tmp_path: Path) -> None:
     """An existing skill directory is not overwritten."""
-    target = tmp_path / "analog-daddy"
-    target.mkdir()
+    target = tmp_path / ".agents" / "skills" / "analog-daddy"
+    target.mkdir(parents=True)
     skill = target / "SKILL.md"
     skill.write_text("Existing skill")
 

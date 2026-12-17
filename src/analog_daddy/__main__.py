@@ -30,7 +30,7 @@ def ai(copy: bool = False, destination: Path = Path()) -> None:
     skill = files(__package__) / "clanker"
     console.print(f"Bundled skill directory: {skill}")
     if copy:
-        target = destination / "analog-daddy"
+        target = destination / ".agents" / "skills" / "analog-daddy"
         with as_file(skill) as source:
             copytree(
                 source,
