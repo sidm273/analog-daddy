@@ -13,7 +13,7 @@
 import marimo
 
 __generated_with = "0.26.1"
-app = marimo.App(width="full")
+app = marimo.App(width="full", app_title="Simple summary using great tables.")
 
 
 @app.cell
@@ -35,7 +35,7 @@ def _(dataset, pl):
     return (df,)
 
 
-@app.cell(expand_output=True)
+@app.cell
 def _(GT, cs, df, list_cast, list_render_unique, pl):
     GT(
         df.select("mfr", "model", "bdy_style", "drivetrain", "ctry_origin")

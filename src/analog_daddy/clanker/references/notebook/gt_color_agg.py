@@ -26,16 +26,18 @@ with app.setup:
     import polars as pl
     from great_tables import GT, loc, style, from_column
     from great_tables.data import gibraltar
-
-    from analog_daddy.gtutils import gt_defaults
+    import polars.selectors as cs
     from analog_daddy.plexpr import all_minmax_by, item_where, minmax
     from analog_daddy.plutils import metrics_to_rows
     from wigglystuff import ApiDoc
+    # need this since GT dark mode doesn't support pre-made themes.
+    def gt_defaults(gtbl:GT):
+        return gtbl.fmt_number_si(columns=cs.numeric())
 
 
 @app.cell(hide_code=True, expand_output=True)
 def _(group_var: str, idx_var: str, special_case: bool):
-    mo.md(rf"""
+    mo.md(f"""
     # Introduction
 
     - Goal is to have the coloring of columns controlled by a specification.
@@ -64,21 +66,19 @@ def _(group_var: str, idx_var: str, special_case: bool):
     1. If we are aggregating, how are we dealing with any ties?
     5. Applying the correct specification (which is a polars expression). It means that the expression is evaluated for the point (row) where the minimum, maximum and the `special_case` occurs.
     6. Then reshaping the data for display and using Great tables to format it.
+
     """)
 
 
 @app.cell(expand_output=True)
 def _():
-    mo.inspect(all_minmax_by,help=True,)
-    #ApiDoc(all_minmax_by)
-    #ApiDoc(item_where)
+    docs_plexpr =  mo.accordion({
+        i.__name__: mo.inspect(i,help=True) for i in [all_minmax_by, item_where, minmax]
+    }, multiple=True)
     #ApiDoc(minmax)
     # bug with broken tables in ApiDoc, hover works fine.
-
-
-@app.cell
-def _(tbl_og_df):
-    tbl_og_df
+    mo.output.append(mo.md("## Docs"))
+    mo.output.append(docs_plexpr)
 
 
 @app.cell
@@ -121,7 +121,8 @@ def _():
             locations=loc.body(mask=special_case),
         )
     )
-    return df, group_var, gt_annotate, idx_var, special_case, tbl_og_df, yvars
+    tbl_og_df
+    return df, group_var, gt_annotate, idx_var, special_case, yvars
 
 
 @app.cell

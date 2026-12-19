@@ -59,3 +59,6 @@ site/
 *.nc
 *.h5
 *.hdf5
+
+# marimo built docs.
+docs/notebook
