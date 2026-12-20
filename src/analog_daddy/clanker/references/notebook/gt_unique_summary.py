@@ -15,6 +15,20 @@ import marimo
 __generated_with = "0.26.1"
 app = marimo.App(width="full", app_title="Simple summary using great tables.")
 
+with app.setup:
+    import marimo as mo
+
+
+@app.cell(hide_code=True)
+def _():
+    mo.md(r"""
+    # Unique value rendering with Great Tables
+
+    This notebook demos collapsing repeated values into a compact, readable
+    summary per group in a Great Table. We collapse aggregate lists to unique values and render them compactly
+       via the `analog_daddy.plexpr` helpers (`list_cast`, `list_render_unique`).
+    """)
+
 
 @app.cell
 def _():
