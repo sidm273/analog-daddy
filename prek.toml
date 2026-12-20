@@ -42,8 +42,8 @@ hooks = [
     types = ["python"],
   },
   {
-    id = "marimo-check",
-    name = "marimo check",
+    id = "marimo-check-fix",
+    name = "marimo check with fix",
     entry = "uv run marimo check --fix",
     language = "system",
     types = ["python"],
