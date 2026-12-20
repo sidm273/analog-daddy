@@ -70,7 +70,6 @@ docs = [
   "playwright",  # marimo pdf exports.
   "rumdl==0.4.2",  # format and lint markdown docs.
   "zensical",
-  # TODO: evaluate vs great-docs for marimo notebooks in docs.
 ]
 lint = [
   "complexipy>=8",
