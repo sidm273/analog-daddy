@@ -5,6 +5,7 @@
 #     "marimo>=0.26.1",
 #     "polars==2.2.0",
 #     "pyarrow==26.0.1",
+#     "pydantic==2.14.4",
 #     "wigglystuff==0.6.3",
 #     "xarray==2026.12.0",
 # ]

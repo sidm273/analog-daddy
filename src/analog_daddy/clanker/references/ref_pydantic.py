@@ -134,19 +134,20 @@ class Ripgrep(BaseSettings):
     """
     Build command argument list using pydantic's serialization.
 
-    Model a CLI command as a minimal, typed Pydantic model that
-    serializes into ``list[str]`` for subprocess execution. Follow
-    applicable type, configuration, field documentation, and
-    serialization conventions documented in this reference class. Use
-    provided CLI usage information (usually provided as command or a
-    code which chains lists to create commands). If absent, consult
-    ``tldr``, then ``--help``, then ``man`` pages. Stop once sufficient
-    information is available. Model the requested subset of common
-    options, flags, positional arguments, and subcommands. Do not invent
-    missing requirements or cover every option. Use
-    ``pydantic_settings.CliApp.serialize``; do not hand-roll flag
-    serialization. Prefer ``BaseModel``; use ``BaseSettings`` only when
-    environment-variable loading is requested. Document fields with
+    The following instructions are written for an AI agent to follow
+    when working on the pattern. Model a CLI command as a minimal, typed
+    Pydantic model that serializes into ``list[str]`` for subprocess
+    execution. Follow applicable type, configuration, field
+    documentation, and serialization conventions documented in this
+    reference class. Use provided CLI usage information (usually
+    provided as command or a code which chains lists to create
+    commands). If absent, consult ``tldr``, then ``--help``, then
+    ``man`` pages. Stop once sufficient information is available. Model
+    the requested subset of common options, flags, positional arguments,
+    and subcommands. Do not invent missing requirements or cover every
+    option. Use ``pydantic_settings.CliApp.serialize``; do not hand-roll
+    flag serialization. Prefer ``BaseModel``; use ``BaseSettings`` only
+    when environment-variable loading is requested. Document fields with
     attribute docstrings and enable ``use_attribute_docstrings=True``.
     Avoid exhaustive validation, obscure options, and special edge-case
     handling. Delegate semantic validation to the executable. Keep the
@@ -179,7 +180,7 @@ class Ripgrep(BaseSettings):
     -----
     This pattern might not be a correct fit, but let's see if it
     survives.
-    """  # noqa: DOC601, DOC603, DOC605
+    """  # noqa: DOC605
 
     model_config = SettingsConfigDict(
         use_attribute_docstrings=True,
